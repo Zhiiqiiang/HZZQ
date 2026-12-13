@@ -29,6 +29,7 @@ payload:
   - PROCESS-NAME,money.pulsar.app            # Pulsar Money
   - PROCESS-NAME,com.lavamobile              # Lava: Bitcoin Loans & Card（Lava Global Inc.，美国）安卓包名
   - PROCESS-NAME,com.tuyo.mobile.android     # Tuyo（安卓）
+  - PROCESS-NAME,com.cashi.app               # Cashi: Global Spending Card（Cashi Limited，香港）安卓包名
 
   # ===== Binance 币安 =====
   - DOMAIN-KEYWORD,binance                   # 覆盖 binance.com/.us 及 binancezh.* 等全部镜像域
@@ -92,3 +93,6 @@ payload:
 
   # ===== Tuyo =====
   - DOMAIN-SUFFIX,tuyo.com                   # 主域，含 get.tuyo.com 邀请页、mcp.tuyo.com 等子域
+
+  # ===== Cashi（cashi.com，稳定币消费 / Visa 卡） =====
+  - DOMAIN-SUFFIX,cashi.com                  # 主域：官网、隐私/条款页及 App API 子域
