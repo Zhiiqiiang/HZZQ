@@ -30,7 +30,8 @@ payload:
   - PROCESS-NAME,com.lavamobile              # Lava: Bitcoin Loans & Card（Lava Global Inc.，美国）安卓包名
   - PROCESS-NAME,com.tuyo.mobile.android     # Tuyo（安卓）
   - PROCESS-NAME,com.cashi.app               # Cashi: Global Spending Card（Cashi Limited，香港）安卓包名
-
+  - PROCESS-NAME,me.peanut.wallet            # Peanut: Get Paid from Abroad（Squirrel Labs Ltd）安卓包名
+  
   # ===== Binance 币安 =====
   - DOMAIN-KEYWORD,binance                   # 覆盖 binance.com/.us 及 binancezh.* 等全部镜像域
   - DOMAIN-SUFFIX,bnbstatic.com              # 静态资源 CDN
@@ -96,3 +97,6 @@ payload:
 
   # ===== Cashi（cashi.com，稳定币消费 / Visa 卡） =====
   - DOMAIN-SUFFIX,cashi.com                  # 主域：官网、隐私/条款页及 App API 子域
+
+  # ===== Peanut（peanut.me，稳定币跨境收款 / 自托管钱包） =====
+  - DOMAIN-SUFFIX,peanut.me                  # 主域：官网、Web App（PWA）、帮助页及 API 子域
