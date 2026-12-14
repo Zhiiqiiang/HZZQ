@@ -37,6 +37,7 @@ payload:
   - PROCESS-NAME,com.remitly.androidapp        # Remitly 官方 App（安卓包名；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   - PROCESS-NAME,com.nu.production             # Nubank 官方 App（安卓包名）；进程规则兜住 App 全部流量（含第三方 SDK、纯 IP 连接）
   - PROCESS-NAME,com.lemonadeFinance.android   # LemFi 官方 App（安卓包名沿用 Lemonade Finance 时代；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
+  - PROCESS-NAME,com.onefinance.one            # OnePay 官方 App（安卓包名沿用 One Finance 时代；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   
   # ===== Anytime Mailbox（美国虚拟邮箱） =====
   - DOMAIN-SUFFIX,anytimemailbox.com           # 主域，含 renter 门户及 API 子域
@@ -162,3 +163,9 @@ payload:
   # ===== LemFi（面向移民的跨境汇款，Lemonade Technology Limited，前身 Lemonade Finance） =====
   - DOMAIN-SUFFIX,lemfi.com                    # 主域：官网 / App 接口 / 客服，子域一并覆盖
   - DOMAIN-SUFFIX,lemonade.finance             # 改名前旧域，旧链接/邮件可能仍跳转（未验证，未命中不影响）
+
+  # ===== OnePay（美国数字银行，One Finance, Inc.，前身 ONE；Walmart 系） =====
+  # 注意：不要加 DOMAIN-KEYWORD,onepay，会误收斯里兰卡 Onepay、My OnePay 等同名无关服务。
+  - DOMAIN-SUFFIX,onepay.com                   # 主域：官网 / 条款 / App 接口子域一并覆盖
+  - DOMAIN-SUFFIX,onefinance.com               # 公司旧域，开发者站点与客服邮箱仍在用
+  - DOMAIN,one-web.app.link                    # Branch 深链（App 内条款/营销链接首跳）；app.link 为 Branch 公共域，只收这一个子域
