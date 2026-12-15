@@ -31,6 +31,7 @@ payload:
   - PROCESS-NAME,com.tuyo.mobile.android     # Tuyo（安卓）
   - PROCESS-NAME,com.cashi.app               # Cashi: Global Spending Card（Cashi Limited，香港）安卓包名
   - PROCESS-NAME,me.peanut.wallet            # Peanut: Get Paid from Abroad（Squirrel Labs Ltd）安卓包名
+  - PROCESS-NAME,ag.jup.jupiter.android      # Jupiter Mobile - Solana Wallet（Raccoon Labs Pte. Ltd.）安卓包名
   
   # ===== Binance 币安 =====
   - DOMAIN-KEYWORD,binance                   # 覆盖 binance.com/.us 及 binancezh.* 等全部镜像域
@@ -100,3 +101,6 @@ payload:
 
   # ===== Peanut（peanut.me，稳定币跨境收款 / 自托管钱包） =====
   - DOMAIN-SUFFIX,peanut.me                  # 主域：官网、Web App（PWA）、帮助页及 API 子域
+
+  # ===== Jupiter（jup.ag，Solana DEX 聚合器 / Jupiter Mobile 钱包） =====
+  - DOMAIN-SUFFIX,jup.ag                     # 主域：官网、Web 端及 api. / lite-api. / developers. 等全部子域
