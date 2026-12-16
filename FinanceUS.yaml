@@ -38,6 +38,8 @@ payload:
   - PROCESS-NAME,com.nu.production             # Nubank 官方 App（安卓包名）；进程规则兜住 App 全部流量（含第三方 SDK、纯 IP 连接）
   - PROCESS-NAME,com.lemonadeFinance.android   # LemFi 官方 App（安卓包名沿用 Lemonade Finance 时代；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   - PROCESS-NAME,com.onefinance.one            # OnePay 官方 App（安卓包名沿用 One Finance 时代；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
+  - PROCESS-NAME,com.kalshi.mobile             # Kalshi 官方 App（安卓包名；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
+  - PROCESS-NAME,com.varomoney.bank            # Varo Bank 官方 App（安卓包名；进程规则兜住 App 全部流量）
   
   # ===== Anytime Mailbox（美国虚拟邮箱） =====
   - DOMAIN-SUFFIX,anytimemailbox.com           # 主域，含 renter 门户及 API 子域
@@ -169,3 +171,12 @@ payload:
   - DOMAIN-SUFFIX,onepay.com                   # 主域：官网 / 条款 / App 接口子域一并覆盖
   - DOMAIN-SUFFIX,onefinance.com               # 公司旧域，开发者站点与客服邮箱仍在用
   - DOMAIN,one-web.app.link                    # Branch 深链（App 内条款/营销链接首跳）；app.link 为 Branch 公共域，只收这一个子域
+
+  # ===== Kalshi（美国 CFTC 监管的预测市场 / 事件合约交易所，KalshiEX LLC） =====
+  # 生产环境 API 的 api.elections. / external-api. / external-feeds.（WebSocket）/ FIX 网关
+  # 以及 help. / docs. 均为 kalshi.com 子域，SUFFIX 一条全收。
+  - DOMAIN-SUFFIX,kalshi.com                   # 主域：官网 + App/网页接口 + Trade API + 帮助中心
+  - DOMAIN-SUFFIX,kalshi.co                    # 演示环境域（demo.kalshi.co / demo-api.kalshi.co）；只用正式盘可删
+
+  # ===== Varo Bank（美国持牌数字银行，Varo Bank, N.A.） =====
+  - DOMAIN-SUFFIX,varomoney.com                # 主域：官网 / apply.（开户）/ 条款披露页，App 接口子域一并覆盖
