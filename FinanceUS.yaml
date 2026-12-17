@@ -41,6 +41,7 @@ payload:
   - PROCESS-NAME,com.kalshi.mobile             # Kalshi 官方 App（安卓包名；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   - PROCESS-NAME,com.varomoney.bank            # Varo Bank 官方 App（安卓包名；进程规则兜住 App 全部流量）
   - PROCESS-NAME,com.creditkarma.mobile        # Credit Karma 官方 App（安卓包名；含第三方 SDK、纯 IP 连接）
+  - PROCESS-NAME,com.transunion.TransUnion     # TransUnion 官方 App（美国三大征信机构之一，安卓包名注意大小写）
   
   # ===== Anytime Mailbox（美国虚拟邮箱） =====
   - DOMAIN-SUFFIX,anytimemailbox.com           # 主域，含 renter 门户及 API 子域
@@ -194,3 +195,14 @@ payload:
   - DOMAIN,ck-content.imgix.net               # 信用卡产品图片 / 内容资源
   - DOMAIN,creditkarma.app.link               # Branch 官方 App 深链
   - DOMAIN,creditkarma-alternate.app.link     # Branch 备用深链（DNS 记录可查，按需保留）
+
+  # ===== TransUnion / TU（美国三大征信机构之一，信用报告 / 信用冻结 / 身份保护） =====
+  # members.（会员中心）/ service.（信用冻结、争议申诉）/
+  # ciam.tui.（身份认证）/ membership.tui.（会员服务）均为 transunion.com 子域。
+  - DOMAIN-SUFFIX,transunion.com              # 美国主域，含官网、登录、征信报告、信用冻结、App 接口
+  - DOMAIN-SUFFIX,truecredit.com              # TU 旗下旧版信用监控服务，现跳转主站
+  - DOMAIN-SUFFIX,trueidentity.com            # TU 旗下旧版身份保护服务，现跳转主站
+  - DOMAIN-SUFFIX,mytrueidentity.com          # TU 身份盗用保护 / 信用监控服务
+  - DOMAIN,transunion.identityforce.com       # TransUnion Identity Protection 身份保护会员入口
+  - DOMAIN-SUFFIX,creditviewdashboard.com     # TU CreditView 信用评分平台（多家合作银行共用）
+  - DOMAIN-SUFFIX,annualcreditreport.com      # 美国三大征信机构联合信用报告申请平台
