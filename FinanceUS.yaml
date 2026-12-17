@@ -40,6 +40,7 @@ payload:
   - PROCESS-NAME,com.onefinance.one            # OnePay 官方 App（安卓包名沿用 One Finance 时代；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   - PROCESS-NAME,com.kalshi.mobile             # Kalshi 官方 App（安卓包名；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
   - PROCESS-NAME,com.varomoney.bank            # Varo Bank 官方 App（安卓包名；进程规则兜住 App 全部流量）
+  - PROCESS-NAME,com.creditkarma.mobile        # Credit Karma 官方 App（安卓包名；含第三方 SDK、纯 IP 连接）
   
   # ===== Anytime Mailbox（美国虚拟邮箱） =====
   - DOMAIN-SUFFIX,anytimemailbox.com           # 主域，含 renter 门户及 API 子域
@@ -180,3 +181,16 @@ payload:
 
   # ===== Varo Bank（美国持牌数字银行，Varo Bank, N.A.） =====
   - DOMAIN-SUFFIX,varomoney.com                # 主域：官网 / apply.（开户）/ 条款披露页，App 接口子域一并覆盖
+
+  # ===== Credit Karma（美国信用评分 / 征信监控 / 数字银行，Intuit 旗下） =====
+  # 登录、账户、API、WebSocket、帮助中心等均有 creditkarma.com 子域，SUFFIX 一条全收。
+  # Akamai / Imgix / Branch 为公共服务，仅精确匹配 Credit Karma 专属子域。
+  - DOMAIN-SUFFIX,creditkarma.com             # 美国主域：官网 / 登录 / API / 账户 / 帮助中心
+  - DOMAIN,creditkarmacdn-a.akamaihd.net      # Akamai 主 CDN，JS / CSS / 静态资源
+  - DOMAIN,ckgoprod-a.akamaihd.net            # Akamai 静态资源 / 字体
+  - DOMAIN,creditkarma-cms.imgix.net          # CMS 图片 / 官网内容资源
+  - DOMAIN,creditkarma.imgix.net              # 图片 CDN（官网 CSP 收录）
+  - DOMAIN,ck-assets.imgix.net                # 图标 / 品牌素材 / 静态资源
+  - DOMAIN,ck-content.imgix.net               # 信用卡产品图片 / 内容资源
+  - DOMAIN,creditkarma.app.link               # Branch 官方 App 深链
+  - DOMAIN,creditkarma-alternate.app.link     # Branch 备用深链（DNS 记录可查，按需保留）
