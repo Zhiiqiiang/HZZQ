@@ -42,6 +42,8 @@ payload:
   - PROCESS-NAME,com.varomoney.bank            # Varo Bank 官方 App（安卓包名；进程规则兜住 App 全部流量）
   - PROCESS-NAME,com.creditkarma.mobile        # Credit Karma 官方 App（安卓包名；含第三方 SDK、纯 IP 连接）
   - PROCESS-NAME,com.transunion.TransUnion     # TransUnion 官方 App（美国三大征信机构之一，安卓包名注意大小写）
+  - PROCESS-NAME,com.wf.wellsfargomobile       # Wells Fargo Mobile 官方 App（安卓包名；含 KYC SDK / 埋点 / 纯 IP 连接整体归口）
+  - PROCESS-NAME,com.pnc.ecommerce.mobile      # PNC Mobile Banking 官方 App（安卓包名；进程规则兜住 App 全部流量）
   
   # ===== Anytime Mailbox（美国虚拟邮箱） =====
   - DOMAIN-SUFFIX,anytimemailbox.com           # 主域，含 renter 门户及 API 子域
@@ -206,3 +208,15 @@ payload:
   - DOMAIN,transunion.identityforce.com       # TransUnion Identity Protection 身份保护会员入口
   - DOMAIN-SUFFIX,creditviewdashboard.com     # TU CreditView 信用评分平台（多家合作银行共用）
   - DOMAIN-SUFFIX,annualcreditreport.com      # 美国三大征信机构联合信用报告申请平台
+
+  # ===== Wells Fargo 富国银行（美国银行 / 信用卡） =====
+  # 登录 connect.secure. / 网银 / App 接口 / static. 均为 wellsfargo.com 子域，SUFFIX 一条全收。
+  # 注意：不要加 DOMAIN-KEYWORD,wellsfargo 或 wf，后者会误收大量无关域。
+  - DOMAIN-SUFFIX,wellsfargo.com               # 主域：官网 + 网银 + App 核心接口
+  - DOMAIN-SUFFIX,wellsfargomedia.com          # 静态资源 CDN（www01./www17./www20. 等），不收会掉到 cdn 规则，出口与主站不一致
+  - DOMAIN-SUFFIX,wellsfargoadvisors.com       # Wells Fargo Advisors / WellsTrade 券商，不用可删
+
+  # ===== PNC Bank（美国银行，The PNC Financial Services Group） =====
+  # 网银 secureonline. / App 接口 mobile. / 埋点 analytics. 均为 pnc.com 子域，SUFFIX 一条全收。
+  - DOMAIN-SUFFIX,pnc.com                      # 主域：官网 + 网银 + App 核心接口
+  - DOMAIN-SUFFIX,pncbank.com                  # 公司持有的旧域，可能仍有跳转（未验证，未命中不影响）
